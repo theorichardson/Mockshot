@@ -24,7 +24,8 @@ enum ExportAspect: String, CaseIterable, Identifiable {
     case stories = "9:16"
     case portrait = "4:5"
     case square = "1:1"
-    case landscape = "16:9"
+    case landscape = "3:2"
+    case wide = "16:9"
 
     var id: String { rawValue }
 
@@ -33,7 +34,8 @@ enum ExportAspect: String, CaseIterable, Identifiable {
         case .stories: return 9
         case .portrait: return 4
         case .square: return 1
-        case .landscape: return 16
+        case .landscape: return 3
+        case .wide: return 16
         }
     }
 
@@ -42,7 +44,8 @@ enum ExportAspect: String, CaseIterable, Identifiable {
         case .stories: return 16
         case .portrait: return 5
         case .square: return 1
-        case .landscape: return 9
+        case .landscape: return 2
+        case .wide: return 9
         }
     }
 
@@ -51,7 +54,8 @@ enum ExportAspect: String, CaseIterable, Identifiable {
         case .stories: return "Story"
         case .portrait: return "Post"
         case .square: return "Square"
-        case .landscape: return "Wide"
+        case .landscape: return "Landscape"
+        case .wide: return "Wide"
         }
     }
 
