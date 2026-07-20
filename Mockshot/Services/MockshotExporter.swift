@@ -71,16 +71,6 @@ enum MockshotExporter {
             )
             cg.restoreGState()
 
-            let island = PhoneFrameMetrics.islandMaskRect(in: phoneSize)
-            let islandRect = CGRect(
-                x: origin.x + island.minX,
-                y: origin.y + island.minY,
-                width: island.width,
-                height: island.height
-            )
-            UIColor.black.setFill()
-            UIBezierPath(roundedRect: islandRect, cornerRadius: island.height / 2).fill()
-
             cg.interpolationQuality = .high
             frame.draw(in: CGRect(origin: origin, size: phoneSize))
         }

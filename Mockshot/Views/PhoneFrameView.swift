@@ -9,7 +9,6 @@ struct PhoneFrameView: View {
             let size = geo.size
             let screen = PhoneFrameMetrics.screenRect(in: size)
             let radius = PhoneFrameMetrics.screenCornerRadius(for: screen.width)
-            let island = PhoneFrameMetrics.islandMaskRect(in: size)
 
             ZStack {
                 Group {
@@ -32,12 +31,6 @@ struct PhoneFrameView: View {
                 .background(Color.black)
                 .clipShape(RoundedRectangle(cornerRadius: radius, style: .circular))
                 .position(x: screen.midX, y: screen.midY)
-
-                RoundedRectangle(cornerRadius: island.height / 2, style: .circular)
-                    .fill(Color.black)
-                    .frame(width: island.width, height: island.height)
-                    .position(x: island.midX, y: island.midY)
-                    .allowsHitTesting(false)
 
                 Image("PhoneFrame")
                     .resizable()
