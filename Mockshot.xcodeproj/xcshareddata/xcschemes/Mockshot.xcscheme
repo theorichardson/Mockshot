@@ -21,6 +21,20 @@
                ReferencedContainer = "container:Mockshot.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
+         <BuildActionEntry
+            buildForTesting = "YES"
+            buildForRunning = "YES"
+            buildForProfiling = "YES"
+            buildForArchiving = "YES"
+            buildForAnalyzing = "YES">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "58D92E624F11B9C8743B0A10"
+               BuildableName = "MockshotShare.appex"
+               BlueprintName = "MockshotShare"
+               ReferencedContainer = "container:Mockshot.xcodeproj">
+            </BuildableReference>
+         </BuildActionEntry>
       </BuildActionEntries>
    </BuildAction>
    <TestAction

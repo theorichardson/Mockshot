@@ -1,4 +1,3 @@
-import ImageIO
 import PhotosUI
 import SwiftUI
 import UniformTypeIdentifiers
@@ -43,10 +42,6 @@ struct PhotoImportButton<Label: View>: View {
 }
 
 enum PhotoImporter {
-    /// Longest edge kept for preview + export. Native phone screenshots fit under this;
-    /// camera photos are downsampled so decode/display stay snappy.
-    private static let maxPixelDimension: CGFloat = 3200
-
     static func loadImages(from items: [PhotosPickerItem]) async -> [UIImage] {
         var images: [UIImage] = []
         images.reserveCapacity(items.count)
@@ -62,41 +57,7 @@ enum PhotoImporter {
     private static func loadImage(from item: PhotosPickerItem) async -> UIImage? {
         guard let data = try? await item.loadTransferable(type: Data.self) else { return nil }
         return await Task.detached(priority: .userInitiated) {
-            downsample(data: data, maxPixelSize: maxPixelDimension)?.normalizedUp()
+            SharedInbox.decodeImage(data: data)
         }.value
-    }
-
-    /// Fast ImageIO thumbnail decode — avoids full-buffer UIImage(data:) on huge assets.
-    private static func downsample(data: Data, maxPixelSize: CGFloat) -> UIImage? {
-        let sourceOptions = [kCGImageSourceShouldCache: false] as CFDictionary
-        guard let source = CGImageSourceCreateWithData(data as CFData, sourceOptions) else {
-            return UIImage(data: data)
-        }
-
-        let options: [CFString: Any] = [
-            kCGImageSourceCreateThumbnailFromImageAlways: true,
-            kCGImageSourceCreateThumbnailWithTransform: true,
-            kCGImageSourceShouldCacheImmediately: true,
-            kCGImageSourceThumbnailMaxPixelSize: maxPixelSize,
-        ]
-
-        guard let cgImage = CGImageSourceCreateThumbnailAtIndex(source, 0, options as CFDictionary) else {
-            return UIImage(data: data)
-        }
-        return UIImage(cgImage: cgImage)
-    }
-}
-
-extension UIImage {
-    /// Fix EXIF orientation so screenshots land upright in Core Graphics export.
-    func normalizedUp() -> UIImage {
-        guard imageOrientation != .up else { return self }
-        let format = UIGraphicsImageRendererFormat()
-        format.scale = 1
-        format.opaque = false
-        let renderer = UIGraphicsImageRenderer(size: size, format: format)
-        return renderer.image { _ in
-            draw(in: CGRect(origin: .zero, size: size))
-        }
     }
 }

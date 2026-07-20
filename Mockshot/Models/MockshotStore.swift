@@ -24,6 +24,16 @@ final class MockshotStore: ObservableObject {
         }
     }
 
+    /// Pulls a screenshot written by the Share extension (Photos → Mockshot).
+    func importSharedScreenshotIfNeeded() {
+        guard SharedInbox.hasPendingImage() else { return }
+        guard let image = SharedInbox.consumePendingImage() else {
+            showToast("Couldn't import shared image")
+            return
+        }
+        setScreenshot(image)
+    }
+
     func clear() {
         screenshot = nil
         showToast("Cleared")

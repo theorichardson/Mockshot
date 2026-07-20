@@ -12,6 +12,10 @@
 		5A65FD1EEA83AB33CF19137A /* MockshotApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F1F4E769EDF99A4DF5D69FA /* MockshotApp.swift */; };
 		71DCC40988915589665BAB90 /* MockshotExporter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 804D2E1AF3357CD8A2ED86EF /* MockshotExporter.swift */; };
 		8A7FE4FE84A91490C9AD1503 /* MockupCanvas.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30A02BA2E0C401D1C486EC69 /* MockupCanvas.swift */; };
+		A4A0A921F62DD22949326AD0 /* SharedInbox.swift in Sources */ = {isa = PBXBuildFile; fileRef = A4600C63E7186BABEB855521 /* SharedInbox.swift */; };
+		2507A19C157AF17456CC56A1 /* SharedInbox.swift in Sources */ = {isa = PBXBuildFile; fileRef = A4600C63E7186BABEB855521 /* SharedInbox.swift */; };
+		238D13E422A8CF68D0EFA8CE /* ShareViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF696D172580C17B6DB45EE6 /* ShareViewController.swift */; };
+		46FBE2E2B1C524672AAD84AC /* MockshotShare.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = B075A4E5591099082227EAC1 /* MockshotShare.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		B89DAC93801D03FE3CC800CB /* EditorDock.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2D03618F4599883099A09890 /* EditorDock.swift */; };
 		BD23F455E57B13A92FE0B0B5 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 6B53701661BF5F7690C7C12E /* Assets.xcassets */; };
 		CD7CC4FAD3D4C42959002677 /* BackgroundPreset.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C2EAEA196EAD502176EC88E /* BackgroundPreset.swift */; };
@@ -19,6 +23,30 @@
 		F9A348DFE5DAD5269107D96A /* MockshotStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = D600F332EAE75D8000A3798C /* MockshotStore.swift */; };
 		FD53637E343D531E5F40678B /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 629E3EE42311BB832700C584 /* ContentView.swift */; };
 /* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		61BDD8B8431273812115F3AD /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 234AA29E9F3451DE71DEF291 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 58D92E624F11B9C8743B0A10;
+			remoteInfo = MockshotShare;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		549799B21DF35160828D6D96 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				46FBE2E2B1C524672AAD84AC /* MockshotShare.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
 		0F1F4E769EDF99A4DF5D69FA /* MockshotApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MockshotApp.swift; sourceTree = "<group>"; };
@@ -30,16 +58,33 @@
 		804D2E1AF3357CD8A2ED86EF /* MockshotExporter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MockshotExporter.swift; sourceTree = "<group>"; };
 		914F7805A453B592057565ED /* PhoneFrameView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneFrameView.swift; sourceTree = "<group>"; };
 		9C2EAEA196EAD502176EC88E /* BackgroundPreset.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BackgroundPreset.swift; sourceTree = "<group>"; };
+		A4600C63E7186BABEB855521 /* SharedInbox.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SharedInbox.swift; sourceTree = "<group>"; };
+		DF696D172580C17B6DB45EE6 /* ShareViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareViewController.swift; sourceTree = "<group>"; };
+		B075A4E5591099082227EAC1 /* MockshotShare.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = MockshotShare.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		E4858C358FEBB1FF97A3C28A /* Mockshot.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Mockshot.entitlements; sourceTree = "<group>"; };
+		4025244E1F1DF3676DC68E85 /* MockshotShare.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = MockshotShare.entitlements; sourceTree = "<group>"; };
+		30D7C5B765502C118D75DD97 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		A3822044A38A3E4801403676 /* Mockshot.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Mockshot.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		D600F332EAE75D8000A3798C /* MockshotStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MockshotStore.swift; sourceTree = "<group>"; };
 		FC140DBA5BD5223FA77E0E58 /* PhoneFrameMetrics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneFrameMetrics.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		8D08AAD03C1F9170279088AB /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
 		0E1AE7A2F9A16027932B0B3C /* Products */ = {
 			isa = PBXGroup;
 			children = (
 				A3822044A38A3E4801403676 /* Mockshot.app */,
+				B075A4E5591099082227EAC1 /* MockshotShare.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -48,6 +93,7 @@
 			isa = PBXGroup;
 			children = (
 				0F1F4E769EDF99A4DF5D69FA /* MockshotApp.swift */,
+				E4858C358FEBB1FF97A3C28A /* Mockshot.entitlements */,
 				8FF2E18C25537AEC581016C9 /* Models */,
 				574BD86958890F7FE069C8D5 /* Resources */,
 				2E26086C3C1C20207A2B07C9 /* Services */,
@@ -69,6 +115,8 @@
 			isa = PBXGroup;
 			children = (
 				1C3166795C5502C2AF33FCCE /* Mockshot */,
+				EE5902D1A50A64CA30879CA2 /* MockshotShare */,
+				B7C82C267D86232064CD795F /* Shared */,
 				0E1AE7A2F9A16027932B0B3C /* Products */,
 			);
 			sourceTree = "<group>";
@@ -91,6 +139,24 @@
 			path = Models;
 			sourceTree = "<group>";
 		};
+		EE5902D1A50A64CA30879CA2 /* MockshotShare */ = {
+			isa = PBXGroup;
+			children = (
+				DF696D172580C17B6DB45EE6 /* ShareViewController.swift */,
+				4025244E1F1DF3676DC68E85 /* MockshotShare.entitlements */,
+				30D7C5B765502C118D75DD97 /* Info.plist */,
+			);
+			path = MockshotShare;
+			sourceTree = "<group>";
+		};
+		B7C82C267D86232064CD795F /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				A4600C63E7186BABEB855521 /* SharedInbox.swift */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
 		C5BF977717F966B0B7BB4642 /* Views */ = {
 			isa = PBXGroup;
 			children = (
@@ -111,10 +177,12 @@
 			buildPhases = (
 				30D46A142E8516EB2EA6D44D /* Sources */,
 				89D8078596FAD3574DC173AA /* Resources */,
+				549799B21DF35160828D6D96 /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				8E35F283BBE27C0DE4CB2016 /* PBXTargetDependency */,
 			);
 			name = Mockshot;
 			packageProductDependencies = (
@@ -122,6 +190,25 @@
 			productName = Mockshot;
 			productReference = A3822044A38A3E4801403676 /* Mockshot.app */;
 			productType = "com.apple.product-type.application";
+		};
+		58D92E624F11B9C8743B0A10 /* MockshotShare */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = DA5B082E5868E6F59705D6D2 /* Build configuration list for PBXNativeTarget "MockshotShare" */;
+			buildPhases = (
+				269F5FA30F0AC5A456A154FA /* Sources */,
+				8D08AAD03C1F9170279088AB /* Frameworks */,
+				238019975F9B64916FEC0577 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = MockshotShare;
+			packageProductDependencies = (
+			);
+			productName = MockshotShare;
+			productReference = B075A4E5591099082227EAC1 /* MockshotShare.appex */;
+			productType = "com.apple.product-type.app-extension";
 		};
 /* End PBXNativeTarget section */
 
@@ -133,6 +220,10 @@
 				LastUpgradeCheck = 1430;
 				TargetAttributes = {
 					6EEBEB0D50EE27EF3891D6E5 = {
+						DevelopmentTeam = YW3FCY33TJ;
+						ProvisioningStyle = Automatic;
+					};
+					58D92E624F11B9C8743B0A10 = {
 						DevelopmentTeam = YW3FCY33TJ;
 						ProvisioningStyle = Automatic;
 					};
@@ -153,6 +244,7 @@
 			projectRoot = "";
 			targets = (
 				6EEBEB0D50EE27EF3891D6E5 /* Mockshot */,
+				58D92E624F11B9C8743B0A10 /* MockshotShare */,
 			);
 		};
 /* End PBXProject section */
@@ -163,6 +255,13 @@
 			buildActionMask = 2147483647;
 			files = (
 				BD23F455E57B13A92FE0B0B5 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		238019975F9B64916FEC0577 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -183,10 +282,28 @@
 				12D0EE6597F0B8E7FE40CC45 /* PhoneFrameMetrics.swift in Sources */,
 				2F06DD506636DA11CA5C4A4F /* PhoneFrameView.swift in Sources */,
 				F32BB2736EBD189DFF55D184 /* PhotoImport.swift in Sources */,
+				A4A0A921F62DD22949326AD0 /* SharedInbox.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		269F5FA30F0AC5A456A154FA /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				238D13E422A8CF68D0EFA8CE /* ShareViewController.swift in Sources */,
+				2507A19C157AF17456CC56A1 /* SharedInbox.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		8E35F283BBE27C0DE4CB2016 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 58D92E624F11B9C8743B0A10 /* MockshotShare */;
+			targetProxy = 61BDD8B8431273812115F3AD /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		3AEFFDBF4D6EA56164F32ADE /* Release */ = {
@@ -194,6 +311,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Mockshot/Mockshot.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
@@ -340,6 +458,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Mockshot/Mockshot.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
@@ -362,6 +481,59 @@
 			};
 			name = Debug;
 		};
+		DE945F0DF8C614F902171DA6 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = MockshotShare/MockshotShare.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = YW3FCY33TJ;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				INFOPLIST_FILE = MockshotShare/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.theodorerichardson.mockshot.share;
+				PRODUCT_NAME = MockshotShare;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 5.9;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		8328D9214F5A83EB54E758C3 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = MockshotShare/MockshotShare.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = YW3FCY33TJ;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				INFOPLIST_FILE = MockshotShare/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.theodorerichardson.mockshot.share;
+				PRODUCT_NAME = MockshotShare;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 5.9;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -379,6 +551,15 @@
 			buildConfigurations = (
 				A0746ED35E4C780F9BCA47A0 /* Debug */,
 				3AEFFDBF4D6EA56164F32ADE /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		DA5B082E5868E6F59705D6D2 /* Build configuration list for PBXNativeTarget "MockshotShare" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				DE945F0DF8C614F902171DA6 /* Debug */,
+				8328D9214F5A83EB54E758C3 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;

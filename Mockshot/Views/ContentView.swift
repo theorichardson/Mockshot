@@ -1,7 +1,7 @@
 import SwiftUI
 
 struct ContentView: View {
-    @StateObject private var store = MockshotStore()
+    @ObservedObject var store: MockshotStore
 
     var body: some View {
         NavigationStack {
@@ -65,5 +65,5 @@ struct ShareSheet: UIViewControllerRepresentable {
 }
 
 #Preview {
-    ContentView()
+    ContentView(store: MockshotStore())
 }
