@@ -59,8 +59,8 @@ final class MockshotStore: ObservableObject {
                 let name = "mockup-\(ratio.rawValue.replacingOccurrences(of: ":", with: "x"))-\(Int(image.size.width))x\(Int(image.size.height)).png"
                 await MainActor.run {
                     self.isExporting = false
+                    self.clearToast()
                     self.shareItem = SharePayload(filename: name, data: data, preview: image)
-                    self.showToast("Ready to share")
                 }
             } catch {
                 await MainActor.run {
@@ -79,6 +79,12 @@ final class MockshotStore: ObservableObject {
             guard !Task.isCancelled else { return }
             toastMessage = nil
         }
+    }
+
+    func clearToast() {
+        toastTask?.cancel()
+        toastTask = nil
+        toastMessage = nil
     }
 }
 

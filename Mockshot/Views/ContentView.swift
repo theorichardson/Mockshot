@@ -34,18 +34,17 @@ struct ContentView: View {
                 }
             }
             .overlay(alignment: .bottom) {
-                if let message = store.toastMessage {
-                    Text(message)
-                        .font(.subheadline.weight(.medium))
-                        .padding(.horizontal, 16)
-                        .padding(.vertical, 10)
-                        .background(.regularMaterial, in: Capsule())
-                        .padding(.bottom, 72)
-                        .transition(.move(edge: .bottom).combined(with: .opacity))
-                        .allowsHitTesting(false)
-                }
+                Text(store.toastMessage ?? " ")
+                    .font(.subheadline.weight(.medium))
+                    .padding(.horizontal, 16)
+                    .padding(.vertical, 10)
+                    .background(.regularMaterial, in: Capsule())
+                    .padding(.bottom, 72)
+                    .opacity(store.toastMessage == nil ? 0 : 1)
+                    .allowsHitTesting(false)
+                    .accessibilityHidden(store.toastMessage == nil)
             }
-            .animation(.easeOut(duration: 0.2), value: store.toastMessage)
+            .animation(.easeOut(duration: 0.2), value: store.toastMessage == nil)
         }
         .sheet(item: $store.shareItem) { payload in
             ShareSheet(items: [payload.fileURL])

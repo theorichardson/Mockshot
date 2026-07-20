@@ -1,16 +1,20 @@
 import SwiftUI
 
-/// Bottom toolbar: liquid-glass circular icon controls and export capsule.
+/// Bottom toolbar: system liquid-glass circular icon controls and export capsule.
 struct EditorDock: View {
     @ObservedObject var store: MockshotStore
 
-    private let controlSide: CGFloat = 52
+    /// Shared label box so every circle control keeps the same chrome size
+    /// (SF Symbols like `plus` vs `photo` have different intrinsic widths).
+    private let glyphSide: CGFloat = 22
 
     var body: some View {
-        HStack(alignment: .center, spacing: 12) {
-            photoButton
-            aspectMenu
-            backgroundMenu
+        HStack(alignment: .center, spacing: 0) {
+            HStack(spacing: 0) {
+                photoButton
+                aspectMenu
+                backgroundMenu
+            }
 
             Spacer(minLength: 8)
 
@@ -24,18 +28,20 @@ struct EditorDock: View {
                 store.setScreenshot(image)
             }
         } label: {
-            Image(systemName: store.hasScreenshot ? "photo" : "plus")
-                .imageScale(.large)
-                .font(.system(size: 17, weight: .medium))
-                .foregroundStyle(Color.primary)
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
-                .contentShape(Circle())
-                .accessibilityLabel(store.hasScreenshot ? "Replace screenshot" : "Add screenshot")
+            // Stack both glyphs so swapping icons never changes layout width.
+            ZStack {
+                Image(systemName: "plus")
+                    .opacity(store.hasScreenshot ? 0 : 1)
+                Image(systemName: "photo")
+                    .opacity(store.hasScreenshot ? 1 : 0)
+            }
+            .imageScale(.large)
+            .font(.system(size: 17, weight: .medium))
+            .foregroundStyle(Color.primary)
+            .frame(width: glyphSide, height: glyphSide)
+            .accessibilityLabel(store.hasScreenshot ? "Replace screenshot" : "Add screenshot")
         }
-        .buttonStyle(.plain)
-        .frame(width: controlSide, height: controlSide)
-        .contentShape(Circle())
-        .dockGlassCircle()
+        .dockGlassCircleButton()
     }
 
     private var aspectMenu: some View {
@@ -50,15 +56,11 @@ struct EditorDock: View {
                 .imageScale(.large)
                 .font(.system(size: 17, weight: .medium))
                 .foregroundStyle(Color.primary)
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
-                .contentShape(Circle())
+                .frame(width: glyphSide, height: glyphSide)
                 .accessibilityLabel("Export size, \(store.aspect.label)")
         }
-        .buttonStyle(.plain)
-        .frame(width: controlSide, height: controlSide)
-        .contentShape(Circle())
-        // Menu + regular glass flashes opaque on dismiss; keep chrome on a sibling layer.
-        .dockGlassMenuCircle()
+        .menuStyle(.button)
+        .dockGlassCircleButton()
     }
 
     private var backgroundMenu: some View {
@@ -83,79 +85,55 @@ struct EditorDock: View {
                     Circle()
                         .strokeBorder(Color.primary.opacity(0.25), lineWidth: 1)
                 }
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
-                .contentShape(Circle())
+                .frame(width: glyphSide, height: glyphSide)
                 .accessibilityLabel("Background, \(store.background.id)")
         }
-        .buttonStyle(.plain)
-        .frame(width: controlSide, height: controlSide)
-        .contentShape(Circle())
-        .dockGlassMenuCircle()
+        .menuStyle(.button)
+        .dockGlassCircleButton()
     }
 
     private var exportButton: some View {
         Button {
             store.export()
         } label: {
-            Group {
-                if store.isExporting {
-                    ProgressView()
-                } else {
-                    HStack(spacing: 6) {
-                        Image(systemName: "square.and.arrow.up")
-                            .imageScale(.large)
-                            .font(.system(size: 17, weight: .medium))
-                        Text("Export")
-                            .font(.system(size: 18, weight: .medium))
-                    }
-                }
-            }
-            .frame(minWidth: 88)
-            .frame(maxHeight: .infinity)
-            .padding(.horizontal, 14)
-            .contentShape(Capsule())
+            Label("Export", systemImage: "square.and.arrow.up")
+                .fontWeight(.semibold)
         }
-        .buttonStyle(.plain)
-        .frame(height: controlSide)
-        .contentShape(Capsule())
-        .dockGlassCapsule()
+        .dockGlassCapsuleButton()
         .disabled(!store.hasScreenshot || store.isExporting)
     }
 }
 
 private extension View {
-    /// Regular interactive glass for momentary buttons (photo / export).
+    /// System circular glass button — matches toolbar chrome and Menu morph transitions.
     @ViewBuilder
-    func dockGlassCircle() -> some View {
-        if #available(iOS 26.0, *) {
-            self.glassEffect(.regular.interactive(), in: Circle())
-        } else {
-            self.background(.thinMaterial, in: Circle())
-        }
-    }
-
-    @ViewBuilder
-    func dockGlassCapsule() -> some View {
-        if #available(iOS 26.0, *) {
-            self.glassEffect(.regular.interactive(), in: Capsule())
-        } else {
-            self.background(.thinMaterial, in: Capsule())
-        }
-    }
-
-    /// Glass for `Menu` controls: stable regular chrome behind a clear interactive
-    /// layer so dismiss doesn't flash an empty/opaque fill (iOS 26 Liquid Glass bug).
-    @ViewBuilder
-    func dockGlassMenuCircle() -> some View {
+    func dockGlassCircleButton() -> some View {
         if #available(iOS 26.0, *) {
             self
-                .glassEffect(.clear.interactive(), in: Circle())
-                .background {
-                    Color.clear
-                        .glassEffect(.regular, in: Circle())
-                }
+                .buttonStyle(.glass)
+                .buttonBorderShape(.circle)
+                .controlSize(.large)
         } else {
-            self.background(.thinMaterial, in: Circle())
+            self
+                .buttonStyle(.plain)
+                .frame(width: 52, height: 52)
+                .background(.thinMaterial, in: Circle())
+        }
+    }
+
+    /// System capsule glass button for text+icon actions.
+    @ViewBuilder
+    func dockGlassCapsuleButton() -> some View {
+        if #available(iOS 26.0, *) {
+            self
+                .buttonStyle(.glass)
+                .controlSize(.large)
+        } else {
+            self
+                .buttonStyle(.plain)
+                .padding(.horizontal, 14)
+                .frame(height: 52)
+                .background(.thinMaterial, in: Capsule())
         }
     }
 }
