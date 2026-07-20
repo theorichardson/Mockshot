@@ -57,7 +57,8 @@ struct EditorDock: View {
         .buttonStyle(.plain)
         .frame(width: controlSide, height: controlSide)
         .contentShape(Circle())
-        .dockGlassCircle()
+        // Menu + regular glass flashes opaque on dismiss; keep chrome on a sibling layer.
+        .dockGlassMenuCircle()
     }
 
     private var backgroundMenu: some View {
@@ -89,7 +90,7 @@ struct EditorDock: View {
         .buttonStyle(.plain)
         .frame(width: controlSide, height: controlSide)
         .contentShape(Circle())
-        .dockGlassCircle()
+        .dockGlassMenuCircle()
     }
 
     private var exportButton: some View {
@@ -123,6 +124,7 @@ struct EditorDock: View {
 }
 
 private extension View {
+    /// Regular interactive glass for momentary buttons (photo / export).
     @ViewBuilder
     func dockGlassCircle() -> some View {
         if #available(iOS 26.0, *) {
@@ -138,6 +140,22 @@ private extension View {
             self.glassEffect(.regular.interactive(), in: Capsule())
         } else {
             self.background(.thinMaterial, in: Capsule())
+        }
+    }
+
+    /// Glass for `Menu` controls: stable regular chrome behind a clear interactive
+    /// layer so dismiss doesn't flash an empty/opaque fill (iOS 26 Liquid Glass bug).
+    @ViewBuilder
+    func dockGlassMenuCircle() -> some View {
+        if #available(iOS 26.0, *) {
+            self
+                .glassEffect(.clear.interactive(), in: Circle())
+                .background {
+                    Color.clear
+                        .glassEffect(.regular, in: Circle())
+                }
+        } else {
+            self.background(.thinMaterial, in: Circle())
         }
     }
 }
