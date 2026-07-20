@@ -16,9 +16,9 @@ struct ContentView: View {
                         .frame(maxWidth: .infinity, maxHeight: .infinity)
 
                     EditorDock(store: store)
-                        .padding(.horizontal, 16)
+                        .padding(.horizontal, 24)
                         .padding(.top, 12)
-                        .padding(.bottom, 8)
+                        .padding(.bottom, 10)
                 }
             }
             .navigationTitle("Mockup")
@@ -40,7 +40,7 @@ struct ContentView: View {
                         .padding(.horizontal, 16)
                         .padding(.vertical, 10)
                         .background(.regularMaterial, in: Capsule())
-                        .padding(.bottom, 100)
+                        .padding(.bottom, 72)
                         .transition(.move(edge: .bottom).combined(with: .opacity))
                         .allowsHitTesting(false)
                 }

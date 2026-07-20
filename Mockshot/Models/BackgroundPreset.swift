@@ -55,7 +55,7 @@ enum ExportAspect: String, CaseIterable, Identifiable {
         }
     }
 
-    static let `default`: ExportAspect = .portrait
+    static let `default`: ExportAspect = .landscape
 }
 
 extension Color {

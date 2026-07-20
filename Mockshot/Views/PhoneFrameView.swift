@@ -20,14 +20,10 @@ struct PhoneFrameView: View {
                             .frame(width: screen.width, height: screen.height, alignment: .top)
                             .clipped()
                     } else if showsEmptyPrompt {
-                        VStack(spacing: 12) {
-                            Image(systemName: "photo.on.rectangle.angled")
-                                .font(.system(size: 28, weight: .regular))
-                            Text("Add Screenshot")
-                                .font(.subheadline.weight(.medium))
-                        }
-                        .foregroundStyle(.white.opacity(0.85))
-                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+                        Image(systemName: "plus")
+                            .font(.system(size: 28, weight: .medium))
+                            .foregroundStyle(.white.opacity(0.7))
+                            .frame(maxWidth: .infinity, maxHeight: .infinity)
                     } else {
                         Color.black
                     }

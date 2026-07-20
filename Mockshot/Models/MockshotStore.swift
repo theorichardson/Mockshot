@@ -16,7 +16,9 @@ final class MockshotStore: ObservableObject {
     var hasScreenshot: Bool { screenshot != nil }
 
     func setScreenshot(_ image: UIImage?) {
-        screenshot = image
+        withTransaction(Transaction(animation: .easeOut(duration: 0.18))) {
+            screenshot = image
+        }
         if image != nil {
             showToast("Screenshot added")
         }
