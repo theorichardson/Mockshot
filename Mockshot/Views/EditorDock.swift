@@ -1,12 +1,10 @@
 import SwiftUI
 
-/// Bottom toolbar: circular icon controls sized to match the export button.
+/// Bottom toolbar: liquid-glass circular icon controls and export capsule.
 struct EditorDock: View {
     @ObservedObject var store: MockshotStore
 
-    @State private var controlDiameter: CGFloat = 56
-
-    private var controlFont: Font { .body.weight(.semibold) }
+    private let controlSide: CGFloat = 52
 
     var body: some View {
         HStack(alignment: .center, spacing: 12) {
@@ -17,15 +15,6 @@ struct EditorDock: View {
             Spacer(minLength: 8)
 
             exportButton
-                .overlay {
-                    GeometryReader { geo in
-                        Color.clear.preference(key: DockControlHeightKey.self, value: geo.size.height)
-                    }
-                }
-        }
-        .onPreferenceChange(DockControlHeightKey.self) { height in
-            guard height > 1, abs(height - controlDiameter) > 0.5 else { return }
-            controlDiameter = height
         }
     }
 
@@ -35,12 +24,18 @@ struct EditorDock: View {
                 store.setScreenshot(image)
             }
         } label: {
-            circularControl {
-                Image(systemName: store.hasScreenshot ? "photo" : "plus")
-            }
-            .accessibilityLabel(store.hasScreenshot ? "Replace screenshot" : "Add screenshot")
+            Image(systemName: store.hasScreenshot ? "photo" : "plus")
+                .imageScale(.large)
+                .font(.system(size: 17, weight: .medium))
+                .foregroundStyle(Color.primary)
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .contentShape(Circle())
+                .accessibilityLabel(store.hasScreenshot ? "Replace screenshot" : "Add screenshot")
         }
         .buttonStyle(.plain)
+        .frame(width: controlSide, height: controlSide)
+        .contentShape(Circle())
+        .dockGlassCircle()
     }
 
     private var aspectMenu: some View {
@@ -51,12 +46,18 @@ struct EditorDock: View {
                 }
             }
         } label: {
-            circularControl {
-                Image(systemName: "aspectratio")
-            }
-            .accessibilityLabel("Export size, \(store.aspect.label)")
+            Image(systemName: "aspectratio")
+                .imageScale(.large)
+                .font(.system(size: 17, weight: .medium))
+                .foregroundStyle(Color.primary)
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .contentShape(Circle())
+                .accessibilityLabel("Export size, \(store.aspect.label)")
         }
         .buttonStyle(.plain)
+        .frame(width: controlSide, height: controlSide)
+        .contentShape(Circle())
+        .dockGlassCircle()
     }
 
     private var backgroundMenu: some View {
@@ -74,55 +75,69 @@ struct EditorDock: View {
                 }
             }
         } label: {
-            circularControl {
-                Circle()
-                    .fill(store.background.color)
-                    .frame(width: 18, height: 18)
-                    .overlay {
-                        Circle()
-                            .strokeBorder(Color.primary.opacity(0.25), lineWidth: 1)
-                    }
-            }
-            .accessibilityLabel("Background, \(store.background.id)")
+            Circle()
+                .fill(store.background.color)
+                .frame(width: 18, height: 18)
+                .overlay {
+                    Circle()
+                        .strokeBorder(Color.primary.opacity(0.25), lineWidth: 1)
+                }
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .contentShape(Circle())
+                .accessibilityLabel("Background, \(store.background.id)")
         }
         .buttonStyle(.plain)
+        .frame(width: controlSide, height: controlSide)
+        .contentShape(Circle())
+        .dockGlassCircle()
     }
 
     private var exportButton: some View {
         Button {
             store.export()
         } label: {
-            if store.isExporting {
-                ProgressView()
-                    .frame(minWidth: 88)
-            } else {
-                Label("Export", systemImage: "square.and.arrow.up")
-                    .font(controlFont)
+            Group {
+                if store.isExporting {
+                    ProgressView()
+                } else {
+                    HStack(spacing: 6) {
+                        Image(systemName: "square.and.arrow.up")
+                            .imageScale(.large)
+                            .font(.system(size: 17, weight: .medium))
+                        Text("Export")
+                            .font(.system(size: 18, weight: .medium))
+                    }
+                }
             }
+            .frame(minWidth: 88)
+            .frame(maxHeight: .infinity)
+            .padding(.horizontal, 14)
+            .contentShape(Capsule())
         }
-        .buttonStyle(.borderedProminent)
-        .controlSize(.large)
-        .buttonBorderShape(.capsule)
+        .buttonStyle(.plain)
+        .frame(height: controlSide)
+        .contentShape(Capsule())
+        .dockGlassCapsule()
         .disabled(!store.hasScreenshot || store.isExporting)
-    }
-
-    private func circularControl<Content: View>(@ViewBuilder content: () -> Content) -> some View {
-        content()
-            .font(controlFont)
-            .imageScale(.medium)
-            .foregroundStyle(.primary)
-            .frame(width: controlDiameter, height: controlDiameter)
-            .background {
-                Circle()
-                    .fill(Color(.secondarySystemFill))
-            }
-            .contentShape(Circle())
     }
 }
 
-private struct DockControlHeightKey: PreferenceKey {
-    static var defaultValue: CGFloat = 0
-    static func reduce(value: inout CGFloat, nextValue: () -> CGFloat) {
-        value = max(value, nextValue())
+private extension View {
+    @ViewBuilder
+    func dockGlassCircle() -> some View {
+        if #available(iOS 26.0, *) {
+            self.glassEffect(.regular.interactive(), in: Circle())
+        } else {
+            self.background(.thinMaterial, in: Circle())
+        }
+    }
+
+    @ViewBuilder
+    func dockGlassCapsule() -> some View {
+        if #available(iOS 26.0, *) {
+            self.glassEffect(.regular.interactive(), in: Capsule())
+        } else {
+            self.background(.thinMaterial, in: Capsule())
+        }
     }
 }

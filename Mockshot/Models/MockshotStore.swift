@@ -32,7 +32,7 @@ final class MockshotStore: ObservableObject {
     func export() {
         guard let screenshot, !isExporting else { return }
         isExporting = true
-        showToast("Exporting…")
+        showToast("Exporting...")
 
         let shot = screenshot
         let bg = background.uiColor
