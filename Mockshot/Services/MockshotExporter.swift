@@ -9,7 +9,7 @@ enum MockshotExporter {
 
     static func export(
         screenshot: UIImage,
-        background: UIColor,
+        background: BackgroundPreset,
         aspect: ExportAspect
     ) throws -> UIImage {
         guard let frame = UIImage(named: "PhoneFrameHD") ?? UIImage(named: "PhoneFrame") else {
@@ -26,8 +26,8 @@ enum MockshotExporter {
         let renderer = UIGraphicsImageRenderer(size: layout.canvasSize, format: format)
         return renderer.image { ctx in
             let cg = ctx.cgContext
-            background.setFill()
-            cg.fill(CGRect(origin: .zero, size: layout.canvasSize))
+            let canvasRect = CGRect(origin: .zero, size: layout.canvasSize)
+            BackgroundRenderer.draw(background, in: canvasRect, context: cg)
 
             let origin = layout.phoneOrigin
             let phoneSize = layout.phoneSize

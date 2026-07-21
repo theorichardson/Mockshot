@@ -5,6 +5,11 @@ struct MockshotApp: App {
     @StateObject private var store = MockshotStore()
     @Environment(\.scenePhase) private var scenePhase
 
+    init() {
+        // Kick off mesh rasterization before the first background menu tap.
+        BackgroundPreviewCache.shared.prewarmIfNeeded()
+    }
+
     var body: some Scene {
         WindowGroup {
             ContentView(store: store)

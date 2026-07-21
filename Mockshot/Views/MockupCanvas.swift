@@ -1,59 +1,49 @@
 import SwiftUI
 
 /// Live preview of the export canvas (background + framed screenshot).
+/// Takes value props (not the whole store) so menu selection can update without
+/// rebuilding this heavy tree until deferred canvas state catches up.
 struct MockupCanvas: View {
-    @ObservedObject var store: MockshotStore
+    let screenshot: UIImage?
+    let background: BackgroundPreset
+    let aspect: ExportAspect
+    let onPickScreenshot: ([UIImage]) -> Void
 
     var body: some View {
         GeometryReader { geo in
-            let canvas = fittedCanvas(in: geo.size, aspect: store.aspect)
+            let canvas = fittedCanvas(in: geo.size, aspect: aspect)
 
             ZStack {
-                RoundedRectangle(cornerRadius: 20, style: .continuous)
-                    .fill(store.background.color)
+                // Background is a sibling so swapping it doesn't rebuild the phone tree.
+                BackgroundFillView(preset: background)
                     .frame(width: canvas.width, height: canvas.height)
-                    .overlay {
-                        phoneContent(in: canvas)
-                            .padding(canvasPadding(for: canvas))
-                    }
-                    .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
-                    .shadow(color: .black.opacity(0.12), radius: 24, y: 12)
+
+                phoneContent(in: canvas)
+                    .padding(canvasPadding(for: canvas))
+                    .frame(width: canvas.width, height: canvas.height)
             }
+            .frame(width: canvas.width, height: canvas.height)
+            .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
+            .shadow(color: .black.opacity(0.12), radius: 24, y: 12)
             .frame(maxWidth: .infinity, maxHeight: .infinity)
-            .animation(.easeInOut(duration: 0.22), value: store.aspect)
-            .animation(.easeInOut(duration: 0.2), value: store.background.id)
+            .animation(.easeInOut(duration: 0.22), value: aspect)
         }
     }
 
     @ViewBuilder
     private func phoneContent(in canvas: CGSize) -> some View {
+        let hasScreenshot = screenshot != nil
         let phone = PhoneFrameView(
-            screenshot: store.screenshot,
-            showsEmptyPrompt: !store.hasScreenshot
+            screenshot: screenshot,
+            showsEmptyPrompt: !hasScreenshot
         )
         .frame(maxWidth: canvas.width * 0.72, maxHeight: canvas.height * 0.92)
 
-        if store.hasScreenshot {
-            PhotoImportButton { images in
-                if let image = images.first {
-                    store.setScreenshot(image)
-                }
-            } label: {
-                phone
-            }
-            .buttonStyle(.plain)
-            .accessibilityLabel("Replace screenshot")
-        } else {
-            PhotoImportButton { images in
-                if let image = images.first {
-                    store.setScreenshot(image)
-                }
-            } label: {
-                phone
-            }
-            .buttonStyle(.plain)
-            .accessibilityLabel("Add screenshot")
+        PhotoImportButton(onImages: onPickScreenshot) {
+            phone
         }
+        .buttonStyle(.plain)
+        .accessibilityLabel(hasScreenshot ? "Replace screenshot" : "Add screenshot")
     }
 
     private func fittedCanvas(in size: CGSize, aspect: ExportAspect) -> CGSize {

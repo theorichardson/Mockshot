@@ -46,7 +46,7 @@ struct EditorDock: View {
 
     private var aspectMenu: some View {
         Menu {
-            Picker("Export Size", selection: $store.aspect) {
+            Picker("Export Size", selection: aspectSelection) {
                 ForEach(ExportAspect.allCases) { ratio in
                     Text("\(ratio.label)  \(ratio.rawValue)").tag(ratio)
                 }
@@ -65,31 +65,49 @@ struct EditorDock: View {
 
     private var backgroundMenu: some View {
         Menu {
-            Picker("Background", selection: $store.background) {
-                ForEach(BackgroundPreset.all) { preset in
-                    Label {
-                        Text(preset.id)
-                    } icon: {
-                        Image(systemName: "circle.fill")
-                            .symbolRenderingMode(.palette)
-                            .foregroundStyle(preset.color)
-                    }
-                    .tag(preset)
+            Section("Solid") {
+                ForEach(BackgroundPreset.solids) { preset in
+                    backgroundButton(preset)
+                }
+            }
+            Section("Mesh") {
+                ForEach(BackgroundPreset.meshes) { preset in
+                    backgroundButton(preset)
                 }
             }
         } label: {
-            Circle()
-                .fill(store.background.color)
+            BackgroundSwatch(preset: store.background)
                 .frame(width: 18, height: 18)
-                .overlay {
-                    Circle()
-                        .strokeBorder(Color.primary.opacity(0.25), lineWidth: 1)
-                }
                 .frame(width: glyphSide, height: glyphSide)
                 .accessibilityLabel("Background, \(store.background.id)")
         }
         .menuStyle(.button)
         .dockGlassCircleButton()
+    }
+
+    private var aspectSelection: Binding<ExportAspect> {
+        Binding(
+            get: { store.aspect },
+            set: { store.selectAspect($0) }
+        )
+    }
+
+    private func backgroundButton(_ preset: BackgroundPreset) -> some View {
+        Button {
+            store.selectBackground(preset)
+        } label: {
+            Label {
+                HStack {
+                    Text(preset.id)
+                    if store.background.id == preset.id {
+                        Image(systemName: "checkmark")
+                    }
+                }
+            } icon: {
+                BackgroundSwatch(preset: preset)
+                    .frame(width: 16, height: 16)
+            }
+        }
     }
 
     private var exportButton: some View {

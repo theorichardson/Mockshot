@@ -5,15 +5,32 @@ import UniformTypeIdentifiers
 @MainActor
 final class MockshotStore: ObservableObject {
     @Published var screenshot: UIImage?
+    /// Menu / dock selection — updates immediately so picks feel snappy.
     @Published var background: BackgroundPreset = .default
     @Published var aspect: ExportAspect = .default
+    /// Canvas render state — applied after the menu can dismiss.
+    @Published private(set) var canvasBackground: BackgroundPreset = .default
+    @Published private(set) var canvasAspect: ExportAspect = .default
     @Published var isExporting = false
     @Published var toastMessage: String?
     @Published var shareItem: SharePayload?
 
     private var toastTask: Task<Void, Never>?
+    private var canvasSyncTask: Task<Void, Never>?
 
     var hasScreenshot: Bool { screenshot != nil }
+
+    /// Updates selection and canvas together. Preview meshes are pre-rendered bitmaps,
+    /// so applying immediately stays snappy even on the first pick.
+    func selectBackground(_ preset: BackgroundPreset) {
+        background = preset
+        applyCanvasBackground(preset)
+    }
+
+    func selectAspect(_ ratio: ExportAspect) {
+        aspect = ratio
+        scheduleCanvasSync()
+    }
 
     func setScreenshot(_ image: UIImage?) {
         withTransaction(Transaction(animation: .easeOut(duration: 0.18))) {
@@ -21,6 +38,38 @@ final class MockshotStore: ObservableObject {
         }
         if image != nil {
             showToast("Screenshot added")
+        }
+    }
+
+    private func applyCanvasBackground(_ preset: BackgroundPreset) {
+        canvasSyncTask?.cancel()
+        // Yield one turn so the menu checkmark / dismiss can paint first.
+        canvasSyncTask = Task { @MainActor in
+            await Task.yield()
+            guard !Task.isCancelled else { return }
+            var transaction = Transaction()
+            transaction.disablesAnimations = true
+            withTransaction(transaction) {
+                if canvasBackground.id != preset.id {
+                    canvasBackground = preset
+                }
+            }
+        }
+    }
+
+    private func scheduleCanvasSync() {
+        canvasSyncTask?.cancel()
+        let nextBackground = background
+        let nextAspect = aspect
+        canvasSyncTask = Task { @MainActor in
+            await Task.yield()
+            guard !Task.isCancelled else { return }
+            if canvasBackground.id != nextBackground.id {
+                canvasBackground = nextBackground
+            }
+            if canvasAspect != nextAspect {
+                canvasAspect = nextAspect
+            }
         }
     }
 
@@ -45,7 +94,7 @@ final class MockshotStore: ObservableObject {
         showToast("Exporting...")
 
         let shot = screenshot
-        let bg = background.uiColor
+        let bg = background
         let ratio = aspect
 
         Task.detached(priority: .userInitiated) {

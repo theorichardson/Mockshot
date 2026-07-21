@@ -10,7 +10,16 @@ struct ContentView: View {
                     .ignoresSafeArea()
 
                 VStack(spacing: 0) {
-                    MockupCanvas(store: store)
+                    MockupCanvas(
+                        screenshot: store.screenshot,
+                        background: store.canvasBackground,
+                        aspect: store.canvasAspect,
+                        onPickScreenshot: { images in
+                            if let image = images.first {
+                                store.setScreenshot(image)
+                            }
+                        }
+                    )
                         .padding(.horizontal, 20)
                         .padding(.top, 8)
                         .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -49,6 +58,9 @@ struct ContentView: View {
         .sheet(item: $store.shareItem) { payload in
             ShareSheet(items: [payload.fileURL])
                 .presentationDetents([.medium, .large])
+        }
+        .task {
+            BackgroundPreviewCache.shared.prewarmIfNeeded()
         }
     }
 }

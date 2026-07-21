@@ -29,7 +29,7 @@
             buildForAnalyzing = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "58D92E624F11B9C8743B0A10"
+               BlueprintIdentifier = "1905D3428A09D82453720956"
                BuildableName = "MockshotShare.appex"
                BlueprintName = "MockshotShare"
                ReferencedContainer = "container:Mockshot.xcodeproj">
