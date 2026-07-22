@@ -8,9 +8,11 @@ final class MockshotStore: ObservableObject {
     /// Menu / dock selection — updates immediately so picks feel snappy.
     @Published var background: BackgroundPreset = .default
     @Published var aspect: ExportAspect = .default
+    @Published var shadow: ShadowPreset = .default
     /// Canvas render state — applied after the menu can dismiss.
     @Published private(set) var canvasBackground: BackgroundPreset = .default
     @Published private(set) var canvasAspect: ExportAspect = .default
+    @Published private(set) var canvasShadow: ShadowPreset = .default
     @Published var isExporting = false
     @Published var toastMessage: String?
     @Published var shareItem: SharePayload?
@@ -30,6 +32,11 @@ final class MockshotStore: ObservableObject {
     func selectAspect(_ ratio: ExportAspect) {
         aspect = ratio
         scheduleCanvasSync()
+    }
+
+    func selectShadow(_ preset: ShadowPreset) {
+        shadow = preset
+        applyCanvasShadow(preset)
     }
 
     func setScreenshot(_ image: UIImage?) {
@@ -57,10 +64,26 @@ final class MockshotStore: ObservableObject {
         }
     }
 
+    private func applyCanvasShadow(_ preset: ShadowPreset) {
+        canvasSyncTask?.cancel()
+        canvasSyncTask = Task { @MainActor in
+            await Task.yield()
+            guard !Task.isCancelled else { return }
+            var transaction = Transaction()
+            transaction.disablesAnimations = true
+            withTransaction(transaction) {
+                if canvasShadow.id != preset.id {
+                    canvasShadow = preset
+                }
+            }
+        }
+    }
+
     private func scheduleCanvasSync() {
         canvasSyncTask?.cancel()
         let nextBackground = background
         let nextAspect = aspect
+        let nextShadow = shadow
         canvasSyncTask = Task { @MainActor in
             await Task.yield()
             guard !Task.isCancelled else { return }
@@ -69,6 +92,9 @@ final class MockshotStore: ObservableObject {
             }
             if canvasAspect != nextAspect {
                 canvasAspect = nextAspect
+            }
+            if canvasShadow.id != nextShadow.id {
+                canvasShadow = nextShadow
             }
         }
     }
@@ -96,13 +122,15 @@ final class MockshotStore: ObservableObject {
         let shot = screenshot
         let bg = background
         let ratio = aspect
+        let dropShadow = shadow
 
         Task.detached(priority: .userInitiated) {
             do {
                 let image = try MockshotExporter.export(
                     screenshot: shot,
                     background: bg,
-                    aspect: ratio
+                    aspect: ratio,
+                    shadow: dropShadow
                 )
                 let data = try MockshotExporter.pngData(from: image)
                 let name = "mockup-\(ratio.rawValue.replacingOccurrences(of: ":", with: "x"))-\(Int(image.size.width))x\(Int(image.size.height)).png"

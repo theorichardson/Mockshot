@@ -7,6 +7,7 @@ struct MockupCanvas: View {
     let screenshot: UIImage?
     let background: BackgroundPreset
     let aspect: ExportAspect
+    let shadow: ShadowPreset
     let onPickScreenshot: ([UIImage]) -> Void
 
     var body: some View {
@@ -35,7 +36,8 @@ struct MockupCanvas: View {
         let hasScreenshot = screenshot != nil
         let phone = PhoneFrameView(
             screenshot: screenshot,
-            showsEmptyPrompt: !hasScreenshot
+            showsEmptyPrompt: !hasScreenshot,
+            shadow: shadow
         )
         .frame(maxWidth: canvas.width * 0.72, maxHeight: canvas.height * 0.92)
 

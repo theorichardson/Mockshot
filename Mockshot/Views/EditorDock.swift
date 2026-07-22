@@ -14,6 +14,7 @@ struct EditorDock: View {
                 photoButton
                 aspectMenu
                 backgroundMenu
+                shadowMenu
             }
 
             Spacer(minLength: 8)
@@ -85,6 +86,23 @@ struct EditorDock: View {
         .dockGlassCircleButton()
     }
 
+    private var shadowMenu: some View {
+        Menu {
+            ForEach(ShadowPreset.all) { preset in
+                shadowButton(preset)
+            }
+        } label: {
+            Image(systemName: "lightspectrum.horizontal")
+                .imageScale(.large)
+                .font(.system(size: 17, weight: .medium))
+                .foregroundStyle(Color.primary)
+                .frame(width: glyphSide, height: glyphSide)
+                .accessibilityLabel("Shadow, \(store.shadow.id)")
+        }
+        .menuStyle(.button)
+        .dockGlassCircleButton()
+    }
+
     private var aspectSelection: Binding<ExportAspect> {
         Binding(
             get: { store.aspect },
@@ -105,6 +123,24 @@ struct EditorDock: View {
                 }
             } icon: {
                 BackgroundSwatch(preset: preset)
+                    .frame(width: 16, height: 16)
+            }
+        }
+    }
+
+    private func shadowButton(_ preset: ShadowPreset) -> some View {
+        Button {
+            store.selectShadow(preset)
+        } label: {
+            Label {
+                HStack {
+                    Text(preset.id)
+                    if store.shadow.id == preset.id {
+                        Image(systemName: "checkmark")
+                    }
+                }
+            } icon: {
+                ShadowSwatch(preset: preset)
                     .frame(width: 16, height: 16)
             }
         }

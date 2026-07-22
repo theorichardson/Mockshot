@@ -10,7 +10,8 @@ enum MockshotExporter {
     static func export(
         screenshot: UIImage,
         background: BackgroundPreset,
-        aspect: ExportAspect
+        aspect: ExportAspect,
+        shadow: ShadowPreset = .default
     ) throws -> UIImage {
         guard let frame = UIImage(named: "PhoneFrameHD") ?? UIImage(named: "PhoneFrame") else {
             throw ExportError.missingFrame
@@ -31,6 +32,10 @@ enum MockshotExporter {
 
             let origin = layout.phoneOrigin
             let phoneSize = layout.phoneSize
+            let phoneRect = CGRect(origin: origin, size: phoneSize)
+
+            drawPhoneShadow(shadow, phoneRect: phoneRect, context: cg)
+
             let screen = PhoneFrameMetrics.screenRect(in: phoneSize)
             let radius = PhoneFrameMetrics.screenCornerRadius(for: screen.width)
 
@@ -72,7 +77,7 @@ enum MockshotExporter {
             cg.restoreGState()
 
             cg.interpolationQuality = .high
-            frame.draw(in: CGRect(origin: origin, size: phoneSize))
+            frame.draw(in: phoneRect)
         }
     }
 
@@ -139,6 +144,87 @@ enum MockshotExporter {
                 y: (canvasH - phoneH) / 2
             )
         )
+    }
+
+    /// Casts soft shadows under / from the phone (phone drawing covers any silhouette fill).
+    private static func drawPhoneShadow(
+        _ preset: ShadowPreset,
+        phoneRect: CGRect,
+        context: CGContext
+    ) {
+        switch preset.style {
+        case .none:
+            return
+
+        case .ground(let layers):
+            for layer in layers {
+                drawGroundShadow(layer, phoneRect: phoneRect, context: context)
+            }
+
+        case .drop(let layers):
+            let corner = PhoneFrameMetrics.deviceCornerRadius(for: phoneRect.width)
+            let path = UIBezierPath(roundedRect: phoneRect, cornerRadius: corner)
+
+            for layer in layers {
+                context.saveGState()
+                context.setShadow(
+                    offset: CGSize(
+                        width: phoneRect.width * layer.x,
+                        height: phoneRect.width * layer.y
+                    ),
+                    blur: phoneRect.width * layer.blur,
+                    color: UIColor.black.withAlphaComponent(layer.opacity).cgColor
+                )
+                // Opaque fill so Core Graphics casts a full silhouette; phone drawing covers it.
+                UIColor.black.setFill()
+                path.fill()
+                context.restoreGState()
+            }
+        }
+    }
+
+    /// Soft elliptical pool under the phone — no silhouette drop.
+    private static func drawGroundShadow(
+        _ ground: ShadowPreset.Ground,
+        phoneRect: CGRect,
+        context: CGContext
+    ) {
+        let blur = phoneRect.width * ground.blur
+        let w = phoneRect.width * ground.width + blur * 2
+        let h = phoneRect.width * ground.height + blur
+        let center = CGPoint(
+            x: phoneRect.midX,
+            y: phoneRect.maxY + phoneRect.width * ground.y
+        )
+
+        context.saveGState()
+        context.translateBy(x: center.x, y: center.y)
+        context.scaleBy(x: w * 0.5, y: h * 0.5)
+
+        let colors = [
+            UIColor.black.withAlphaComponent(ground.opacity).cgColor,
+            UIColor.black.withAlphaComponent(ground.opacity * 0.4).cgColor,
+            UIColor.clear.cgColor,
+        ] as CFArray
+        var locations: [CGFloat] = [0, 0.42, 1]
+        guard let gradient = CGGradient(
+            colorsSpace: CGColorSpaceCreateDeviceRGB(),
+            colors: colors,
+            locations: &locations
+        ) else {
+            context.restoreGState()
+            return
+        }
+
+        context.drawRadialGradient(
+            gradient,
+            startCenter: .zero,
+            startRadius: 0,
+            endCenter: .zero,
+            endRadius: 1,
+            options: []
+        )
+        context.restoreGState()
     }
 
     /// Aspect-fill, top-aligned (App Store-style crop).

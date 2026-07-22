@@ -11,6 +11,8 @@ enum PhoneFrameMetrics {
     static let screenHeight: CGFloat = 0.95733
     /// Circular corner radius as a fraction of screen width.
     static let screenCornerRadiusFraction: CGFloat = 0.1462
+    /// Outer device corner radius as a fraction of phone width (for cast shadows).
+    static let deviceCornerRadiusFraction: CGFloat = 0.215
 
     static let aspectRatio: CGFloat = 3000.0 / 1470.0
     static let nativeFrameWidth: CGFloat = 1470
@@ -28,5 +30,9 @@ enum PhoneFrameMetrics {
 
     static func screenCornerRadius(for screenWidth: CGFloat) -> CGFloat {
         screenWidth * screenCornerRadiusFraction
+    }
+
+    static func deviceCornerRadius(for phoneWidth: CGFloat) -> CGFloat {
+        phoneWidth * deviceCornerRadiusFraction
     }
 }

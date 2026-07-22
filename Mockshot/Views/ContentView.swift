@@ -14,6 +14,7 @@ struct ContentView: View {
                         screenshot: store.screenshot,
                         background: store.canvasBackground,
                         aspect: store.canvasAspect,
+                        shadow: store.canvasShadow,
                         onPickScreenshot: { images in
                             if let image = images.first {
                                 store.setScreenshot(image)
