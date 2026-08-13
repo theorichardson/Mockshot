@@ -12,8 +12,6 @@ struct PhoneFrameView: View {
             let radius = PhoneFrameMetrics.screenCornerRadius(for: screen.width)
 
             ZStack {
-                groundShadow(phoneSize: size)
-
                 Group {
                     if let screenshot {
                         Image(uiImage: screenshot)
@@ -44,44 +42,6 @@ struct PhoneFrameView: View {
             .modifier(PhoneDropShadowModifier(shadow: shadow, phoneWidth: size.width))
         }
         .aspectRatio(1 / PhoneFrameMetrics.aspectRatio, contentMode: .fit)
-    }
-
-    @ViewBuilder
-    private func groundShadow(phoneSize: CGSize) -> some View {
-        if case .ground(let layers) = shadow.style {
-            ZStack {
-                ForEach(Array(layers.enumerated()), id: \.offset) { _, layer in
-                    groundLayer(layer, phoneSize: phoneSize)
-                }
-            }
-            .allowsHitTesting(false)
-        }
-    }
-
-    /// A single soft-edged ellipse with a radial falloff, rather than a flat
-    /// tint, so each pass reads as a real pool of light occlusion.
-    private func groundLayer(_ ground: ShadowPreset.Ground, phoneSize: CGSize) -> some View {
-        let w = phoneSize.width * ground.width
-        let h = phoneSize.width * ground.height
-        return Ellipse()
-            .fill(
-                RadialGradient(
-                    colors: [
-                        .black.opacity(ground.opacity),
-                        .black.opacity(ground.opacity * 0.45),
-                        .black.opacity(0),
-                    ],
-                    center: .center,
-                    startRadius: 0,
-                    endRadius: w / 2
-                )
-            )
-            .frame(width: w, height: h)
-            .blur(radius: phoneSize.width * ground.blur)
-            .position(
-                x: phoneSize.width / 2,
-                y: phoneSize.height + phoneSize.width * ground.y
-            )
     }
 }
 

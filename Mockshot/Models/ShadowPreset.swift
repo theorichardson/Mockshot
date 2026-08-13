@@ -8,25 +8,9 @@ struct ShadowPreset: Identifiable, Hashable {
 
     enum Style: Hashable {
         case none
-        /// Layered elliptical pools under the phone (standing on a surface) —
-        /// a tight contact core blended with a wide, soft ambient halo.
-        case ground([Ground])
         /// Layered drop shadow — contact, core, and ambient passes stacked for
         /// a soft, physically-graded falloff instead of a single flat blur.
         case drop([Layer])
-    }
-
-    struct Ground: Hashable {
-        let opacity: Double
-        /// Ellipse width as a fraction of phone width.
-        let width: CGFloat
-        /// Ellipse height as a fraction of phone width.
-        let height: CGFloat
-        /// Blur as a fraction of phone width.
-        let blur: CGFloat
-        /// Vertical offset of the ellipse center from the phone’s bottom edge
-        /// (fraction of phone width; positive = further below).
-        let y: CGFloat
     }
 
     struct Layer: Hashable {
@@ -39,7 +23,7 @@ struct ShadowPreset: Identifiable, Hashable {
     var isEnabled: Bool {
         switch style {
         case .none: return false
-        case .ground, .drop: return true
+        case .drop: return true
         }
     }
 
@@ -48,8 +32,6 @@ struct ShadowPreset: Identifiable, Hashable {
         switch style {
         case .none:
             return 0
-        case .ground(let layers):
-            return min(0.8, (layers.map(\.opacity).max() ?? 0) * 1.15)
         case .drop(let layers):
             return min(0.8, (layers.map(\.opacity).max() ?? 0) * 1.15)
         }
@@ -57,27 +39,13 @@ struct ShadowPreset: Identifiable, Hashable {
 
     static let all: [ShadowPreset] = [
         .none,
-        .surface,
         .crisp,
         .float,
     ]
 
-    static let `default` = crisp
+    static let `default` = none
 
     static let none = ShadowPreset(id: "None", style: .none)
-
-    /// Dark pool below — phone resting on a surface. A tight contact core
-    /// grounds the device while a wide, soft halo gives it studio-shot depth.
-    /// Wide and deep enough that it reads as a real pool spreading out from
-    /// under the phone, not a thin sliver hugging the bottom edge.
-    static let surface = ShadowPreset(
-        id: "Surface",
-        style: .ground([
-            .init(opacity: 0.52, width: 0.72, height: 0.075, blur: 0.018, y: 0.010),
-            .init(opacity: 0.36, width: 1.05, height: 0.16, blur: 0.06, y: 0.028),
-            .init(opacity: 0.18, width: 1.6, height: 0.36, blur: 0.14, y: 0.065),
-        ])
-    )
 
     /// Tight, clear drop — close and defined, like a product shot lit from
     /// above. Contact + core + a whisper of ambient falloff.
@@ -91,14 +59,15 @@ struct ShadowPreset: Identifiable, Hashable {
     )
 
     /// High float — soft and clearly lifted, with the shadow kicked off to
-    /// one side like a hero shot lit from an angle, and a darker contact
-    /// pass right under the phone so it doesn't wash out into subtlety.
+    /// the left like a hero shot lit from an angle, a darker contact pass
+    /// right under the phone so it doesn't wash out, and a bigger overall
+    /// spread than a straight-down drop.
     static let float = ShadowPreset(
         id: "Float",
         style: .drop([
-            .init(opacity: 0.34, blur: 0.026, x: 0.014, y: 0.018),
-            .init(opacity: 0.30, blur: 0.10, x: 0.05, y: 0.06),
-            .init(opacity: 0.28, blur: 0.26, x: 0.11, y: 0.14),
+            .init(opacity: 0.42, blur: 0.032, x: -0.022, y: 0.020),
+            .init(opacity: 0.34, blur: 0.13, x: -0.075, y: 0.07),
+            .init(opacity: 0.30, blur: 0.32, x: -0.16, y: 0.16),
         ])
     )
 }

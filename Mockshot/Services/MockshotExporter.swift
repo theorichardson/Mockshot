@@ -156,11 +156,6 @@ enum MockshotExporter {
         case .none:
             return
 
-        case .ground(let layers):
-            for layer in layers {
-                drawGroundShadow(layer, phoneRect: phoneRect, context: context)
-            }
-
         case .drop(let layers):
             let corner = PhoneFrameMetrics.deviceCornerRadius(for: phoneRect.width)
             let path = UIBezierPath(roundedRect: phoneRect, cornerRadius: corner)
@@ -181,50 +176,6 @@ enum MockshotExporter {
                 context.restoreGState()
             }
         }
-    }
-
-    /// Soft elliptical pool under the phone — no silhouette drop.
-    private static func drawGroundShadow(
-        _ ground: ShadowPreset.Ground,
-        phoneRect: CGRect,
-        context: CGContext
-    ) {
-        let blur = phoneRect.width * ground.blur
-        let w = phoneRect.width * ground.width + blur * 2
-        let h = phoneRect.width * ground.height + blur
-        let center = CGPoint(
-            x: phoneRect.midX,
-            y: phoneRect.maxY + phoneRect.width * ground.y
-        )
-
-        context.saveGState()
-        context.translateBy(x: center.x, y: center.y)
-        context.scaleBy(x: w * 0.5, y: h * 0.5)
-
-        let colors = [
-            UIColor.black.withAlphaComponent(ground.opacity).cgColor,
-            UIColor.black.withAlphaComponent(ground.opacity * 0.4).cgColor,
-            UIColor.clear.cgColor,
-        ] as CFArray
-        var locations: [CGFloat] = [0, 0.42, 1]
-        guard let gradient = CGGradient(
-            colorsSpace: CGColorSpaceCreateDeviceRGB(),
-            colors: colors,
-            locations: &locations
-        ) else {
-            context.restoreGState()
-            return
-        }
-
-        context.drawRadialGradient(
-            gradient,
-            startCenter: .zero,
-            startRadius: 0,
-            endCenter: .zero,
-            endRadius: 1,
-            options: []
-        )
-        context.restoreGState()
     }
 
     /// Aspect-fill, top-aligned (App Store-style crop).

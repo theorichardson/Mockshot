@@ -56,99 +56,107 @@ struct MeshSpec: Hashable {
     let swatch: Color
     let glows: [MeshGlow]
 
+    /// Warm, muted sunrise — sand and dusty terracotta instead of candy pastels.
     static let dawnMist = MeshSpec(
-        base: Color(hex: 0xF2E6EC),
-        swatch: Color(hex: 0xE8C8F0),
+        base: Color(hex: 0xF2E9DC),
+        swatch: Color(hex: 0xD9A788),
         glows: [
-            .init(x: 0.12, y: 0.18, radius: 0.72, color: Color(hex: 0xFFC9A8)),
-            .init(x: 0.78, y: 0.22, radius: 0.68, color: Color(hex: 0xB8D4F5)),
-            .init(x: 0.48, y: 0.55, radius: 0.80, color: Color(hex: 0xF5B8D4)),
-            .init(x: 0.22, y: 0.82, radius: 0.60, color: Color(hex: 0xE8C8F0)),
-            .init(x: 0.88, y: 0.78, radius: 0.55, color: Color(hex: 0x9EBEF0)),
+            .init(x: 0.12, y: 0.18, radius: 0.72, color: Color(hex: 0xE3C9A6)),
+            .init(x: 0.78, y: 0.22, radius: 0.68, color: Color(hex: 0xC98F72)),
+            .init(x: 0.48, y: 0.55, radius: 0.80, color: Color(hex: 0xD9A788)),
+            .init(x: 0.22, y: 0.82, radius: 0.60, color: Color(hex: 0xB9C2A4)),
+            .init(x: 0.88, y: 0.78, radius: 0.55, color: Color(hex: 0xC9B49A)),
         ]
     )
 
+    /// Warm neutral stone — soft clay and greige, editorial rather than pastel.
     static let porcelain = MeshSpec(
-        base: Color(hex: 0xF5F0F5),
-        swatch: Color(hex: 0xE8E0F5),
+        base: Color(hex: 0xF4EFE7),
+        swatch: Color(hex: 0xC9AD97),
         glows: [
-            .init(x: 0.20, y: 0.25, radius: 0.70, color: Color(hex: 0xF8D0D0)),
-            .init(x: 0.82, y: 0.30, radius: 0.65, color: Color(hex: 0xB0CCF0)),
-            .init(x: 0.55, y: 0.48, radius: 0.75, color: Color(hex: 0xE8E0F5)),
-            .init(x: 0.30, y: 0.85, radius: 0.58, color: Color(hex: 0xF0C8E0)),
-            .init(x: 0.75, y: 0.80, radius: 0.62, color: Color(hex: 0xC8DCF5)),
+            .init(x: 0.20, y: 0.25, radius: 0.70, color: Color(hex: 0xE1D2BC)),
+            .init(x: 0.82, y: 0.30, radius: 0.65, color: Color(hex: 0xC2A98F)),
+            .init(x: 0.55, y: 0.48, radius: 0.75, color: Color(hex: 0xD8CFC0)),
+            .init(x: 0.30, y: 0.85, radius: 0.58, color: Color(hex: 0xB9A290)),
+            .init(x: 0.75, y: 0.80, radius: 0.62, color: Color(hex: 0xCBC0AC)),
         ]
     )
 
+    /// Cool sophisticated stone gray — quiet, no blue or lilac cast.
     static let silverHaze = MeshSpec(
-        base: Color(hex: 0xD0D6DE),
-        swatch: Color(hex: 0xB8C4D4),
+        base: Color(hex: 0xD6D2C9),
+        swatch: Color(hex: 0x9C9689),
         glows: [
-            .init(x: 0.18, y: 0.20, radius: 0.68, color: Color(hex: 0xF0F2F5)),
-            .init(x: 0.75, y: 0.28, radius: 0.72, color: Color(hex: 0x8A9AAE)),
-            .init(x: 0.42, y: 0.58, radius: 0.78, color: Color(hex: 0xDCE2EA)),
-            .init(x: 0.15, y: 0.82, radius: 0.55, color: Color(hex: 0xA8B4C4)),
-            .init(x: 0.88, y: 0.75, radius: 0.60, color: Color(hex: 0xE4E8EC)),
+            .init(x: 0.18, y: 0.20, radius: 0.68, color: Color(hex: 0xE5E1D6)),
+            .init(x: 0.75, y: 0.28, radius: 0.72, color: Color(hex: 0x8B8579)),
+            .init(x: 0.42, y: 0.58, radius: 0.78, color: Color(hex: 0xC7C2B4)),
+            .init(x: 0.15, y: 0.82, radius: 0.55, color: Color(hex: 0xA39C8C)),
+            .init(x: 0.88, y: 0.75, radius: 0.60, color: Color(hex: 0xB8AF9E)),
         ]
     )
 
+    /// Muted dusty sunset — burnt clay, ochre and denim, not neon coral.
     static let horizon = MeshSpec(
-        base: Color(hex: 0xD8C0D0),
-        swatch: Color(hex: 0xD8B0D0),
+        base: Color(hex: 0xD9BFA9),
+        swatch: Color(hex: 0xB9754F),
         glows: [
-            .init(x: 0.15, y: 0.15, radius: 0.70, color: Color(hex: 0xFFD4B8)),
-            .init(x: 0.55, y: 0.28, radius: 0.75, color: Color(hex: 0xF0A8B8)),
-            .init(x: 0.88, y: 0.35, radius: 0.62, color: Color(hex: 0xC8A8D8)),
-            .init(x: 0.28, y: 0.72, radius: 0.68, color: Color(hex: 0xD8B0D0)),
-            .init(x: 0.78, y: 0.85, radius: 0.72, color: Color(hex: 0x78A0D0)),
+            .init(x: 0.15, y: 0.15, radius: 0.70, color: Color(hex: 0xC98F60)),
+            .init(x: 0.55, y: 0.28, radius: 0.75, color: Color(hex: 0xB9754F)),
+            .init(x: 0.88, y: 0.35, radius: 0.62, color: Color(hex: 0x8A6E5C)),
+            .init(x: 0.28, y: 0.72, radius: 0.68, color: Color(hex: 0x9C7C6E)),
+            .init(x: 0.78, y: 0.85, radius: 0.72, color: Color(hex: 0x6E7E82)),
         ]
     )
 
+    /// Deep warm dusk — burnt umber and wine, moody rather than sci-fi purple.
     static let emberDusk = MeshSpec(
-        base: Color(hex: 0x1A1018),
-        swatch: Color(hex: 0x5A2830),
+        base: Color(hex: 0x1C130E),
+        swatch: Color(hex: 0x6B3A2C),
         glows: [
-            .init(x: 0.22, y: 0.25, radius: 0.70, color: Color(hex: 0x6A3028)),
-            .init(x: 0.72, y: 0.20, radius: 0.58, color: Color(hex: 0x5A2830)),
-            .init(x: 0.45, y: 0.52, radius: 0.78, color: Color(hex: 0x3A1828)),
-            .init(x: 0.18, y: 0.80, radius: 0.60, color: Color(hex: 0x4A2030)),
-            .init(x: 0.85, y: 0.70, radius: 0.65, color: Color(hex: 0x2A2040)),
+            .init(x: 0.22, y: 0.25, radius: 0.70, color: Color(hex: 0x5F3226)),
+            .init(x: 0.72, y: 0.20, radius: 0.58, color: Color(hex: 0x4A2A28)),
+            .init(x: 0.45, y: 0.52, radius: 0.78, color: Color(hex: 0x38201C)),
+            .init(x: 0.18, y: 0.80, radius: 0.60, color: Color(hex: 0x4A2E24)),
+            .init(x: 0.85, y: 0.70, radius: 0.65, color: Color(hex: 0x2E2420)),
         ]
     )
 
+    /// Deep quiet dark with a whisper of plum and slate — no neon violet.
     static let voidGlow = MeshSpec(
-        base: Color(hex: 0x0A0A12),
-        swatch: Color(hex: 0x4A3880),
+        base: Color(hex: 0x0F0E10),
+        swatch: Color(hex: 0x463A44),
         glows: [
-            .init(x: 0.28, y: 0.30, radius: 0.72, color: Color(hex: 0x3A2040)),
-            .init(x: 0.75, y: 0.25, radius: 0.60, color: Color(hex: 0x2A2848)),
-            .init(x: 0.52, y: 0.55, radius: 0.82, color: Color(hex: 0x4A3880)),
-            .init(x: 0.20, y: 0.78, radius: 0.55, color: Color(hex: 0x302050)),
-            .init(x: 0.85, y: 0.80, radius: 0.62, color: Color(hex: 0x182848)),
+            .init(x: 0.28, y: 0.30, radius: 0.72, color: Color(hex: 0x362C36)),
+            .init(x: 0.75, y: 0.25, radius: 0.60, color: Color(hex: 0x2A2830)),
+            .init(x: 0.52, y: 0.55, radius: 0.82, color: Color(hex: 0x463A44)),
+            .init(x: 0.20, y: 0.78, radius: 0.55, color: Color(hex: 0x30262A)),
+            .init(x: 0.85, y: 0.80, radius: 0.62, color: Color(hex: 0x1E2228)),
         ]
     )
 
+    /// Deep forest and moss — nature-toned dark, not teal/violet tech-gradient.
     static let aurora = MeshSpec(
-        base: Color(hex: 0x0C1418),
-        swatch: Color(hex: 0x3A2870),
+        base: Color(hex: 0x11180F),
+        swatch: Color(hex: 0x3E5240),
         glows: [
-            .init(x: 0.20, y: 0.22, radius: 0.68, color: Color(hex: 0x206048)),
-            .init(x: 0.78, y: 0.28, radius: 0.70, color: Color(hex: 0x182850)),
-            .init(x: 0.48, y: 0.50, radius: 0.80, color: Color(hex: 0x3A2870)),
-            .init(x: 0.25, y: 0.82, radius: 0.58, color: Color(hex: 0x1A4840)),
-            .init(x: 0.82, y: 0.75, radius: 0.64, color: Color(hex: 0x184868)),
+            .init(x: 0.20, y: 0.22, radius: 0.68, color: Color(hex: 0x33452E)),
+            .init(x: 0.78, y: 0.28, radius: 0.70, color: Color(hex: 0x24342A)),
+            .init(x: 0.48, y: 0.50, radius: 0.80, color: Color(hex: 0x3E5240)),
+            .init(x: 0.25, y: 0.82, radius: 0.58, color: Color(hex: 0x2C3A24)),
+            .init(x: 0.82, y: 0.75, radius: 0.64, color: Color(hex: 0x1E2C28)),
         ]
     )
 
+    /// Deep charcoal night with warm slate — grounded, not saturated indigo.
     static let nocturne = MeshSpec(
-        base: Color(hex: 0x10141C),
-        swatch: Color(hex: 0x4850A0),
+        base: Color(hex: 0x15141A),
+        swatch: Color(hex: 0x4A4048),
         glows: [
-            .init(x: 0.25, y: 0.20, radius: 0.65, color: Color(hex: 0x283868)),
-            .init(x: 0.70, y: 0.32, radius: 0.72, color: Color(hex: 0x4850A0)),
-            .init(x: 0.42, y: 0.58, radius: 0.78, color: Color(hex: 0x3A2858)),
-            .init(x: 0.15, y: 0.85, radius: 0.55, color: Color(hex: 0x302848)),
-            .init(x: 0.88, y: 0.78, radius: 0.60, color: Color(hex: 0x203050)),
+            .init(x: 0.25, y: 0.20, radius: 0.65, color: Color(hex: 0x2E2A30)),
+            .init(x: 0.70, y: 0.32, radius: 0.72, color: Color(hex: 0x4A4048)),
+            .init(x: 0.42, y: 0.58, radius: 0.78, color: Color(hex: 0x342E30)),
+            .init(x: 0.15, y: 0.85, radius: 0.55, color: Color(hex: 0x282430)),
+            .init(x: 0.88, y: 0.78, radius: 0.60, color: Color(hex: 0x201E24)),
         ]
     )
 }
@@ -192,7 +200,7 @@ enum ExportAspect: String, CaseIterable, Identifiable {
         }
     }
 
-    static let `default`: ExportAspect = .landscape
+    static let `default`: ExportAspect = .square
 }
 
 extension Color {

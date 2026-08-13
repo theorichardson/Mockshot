@@ -94,7 +94,6 @@ struct ShadowSwatch: View {
 
     private func phoneOffset(side: CGFloat) -> CGFloat {
         switch preset.style {
-        case .ground: return -side * 0.08
         case .drop: return -side * 0.04
         case .none: return 0
         }
@@ -105,23 +104,6 @@ struct ShadowSwatch: View {
         switch preset.style {
         case .none:
             EmptyView()
-        case .ground:
-            Ellipse()
-                .fill(
-                    RadialGradient(
-                        colors: [
-                            .black.opacity(preset.swatchOpacity),
-                            .black.opacity(preset.swatchOpacity * 0.45),
-                            .black.opacity(0),
-                        ],
-                        center: .center,
-                        startRadius: 0,
-                        endRadius: phoneW * 0.6
-                    )
-                )
-                .frame(width: phoneW * 1.2, height: phoneH * 0.22)
-                .blur(radius: side * 0.05)
-                .offset(y: side * 0.28)
         case .drop:
             RoundedRectangle(cornerRadius: radius, style: .continuous)
                 .fill(Color.black.opacity(preset.swatchOpacity))

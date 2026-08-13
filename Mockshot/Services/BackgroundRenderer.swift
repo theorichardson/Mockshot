@@ -50,11 +50,11 @@ enum BackgroundRenderer {
         in context: CGContext
     ) {
         let colors = [
-            color.withAlphaComponent(0.95).cgColor,
-            color.withAlphaComponent(0.50).cgColor,
+            color.withAlphaComponent(0.82).cgColor,
+            color.withAlphaComponent(0.42).cgColor,
             color.withAlphaComponent(0).cgColor,
         ] as CFArray
-        let locations: [CGFloat] = [0, 0.4, 1]
+        let locations: [CGFloat] = [0, 0.45, 1]
         guard let gradient = CGGradient(
             colorsSpace: CGColorSpaceCreateDeviceRGB(),
             colors: colors,

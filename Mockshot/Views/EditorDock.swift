@@ -10,7 +10,7 @@ struct EditorDock: View {
 
     var body: some View {
         HStack(alignment: .center, spacing: 0) {
-            HStack(spacing: 0) {
+            HStack(spacing: 8) {
                 photoButton
                 aspectMenu
                 backgroundMenu
