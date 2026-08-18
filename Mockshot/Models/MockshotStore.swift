@@ -133,7 +133,7 @@ final class MockshotStore: ObservableObject {
                     shadow: dropShadow
                 )
                 let data = try MockshotExporter.pngData(from: image)
-                let name = "mockup-\(ratio.rawValue.replacingOccurrences(of: ":", with: "x"))-\(Int(image.size.width))x\(Int(image.size.height)).png"
+                let name = "mockup-\(ratio.exportFilenameToken)-\(Int(image.size.width))x\(Int(image.size.height)).png"
                 await MainActor.run {
                     self.isExporting = false
                     self.clearToast()

@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Live preview of the export canvas (background + framed screenshot).
+/// Live preview of the export canvas (background or cutout checkerboard + framed screenshot).
 /// Takes value props (not the whole store) so menu selection can update without
 /// rebuilding this heavy tree until deferred canvas state catches up.
 struct MockupCanvas: View {
@@ -16,8 +16,14 @@ struct MockupCanvas: View {
 
             ZStack {
                 // Background is a sibling so swapping it doesn't rebuild the phone tree.
-                BackgroundFillView(preset: background)
-                    .frame(width: canvas.width, height: canvas.height)
+                Group {
+                    if aspect.isCutout {
+                        TransparencyCheckerboard()
+                    } else {
+                        BackgroundFillView(preset: background)
+                    }
+                }
+                .frame(width: canvas.width, height: canvas.height)
 
                 phoneContent(in: canvas)
                     .padding(canvasPadding(for: canvas))
@@ -39,7 +45,10 @@ struct MockupCanvas: View {
             showsEmptyPrompt: !hasScreenshot,
             shadow: shadow
         )
-        .frame(maxWidth: canvas.width * 0.72, maxHeight: canvas.height * 0.92)
+        .frame(
+            maxWidth: canvas.width * phoneWidthFill,
+            maxHeight: canvas.height * phoneHeightFill
+        )
 
         PhotoImportButton(onImages: onPickScreenshot) {
             phone
@@ -57,6 +66,24 @@ struct MockupCanvas: View {
     }
 
     private func canvasPadding(for canvas: CGSize) -> CGFloat {
-        max(10, min(28, min(canvas.width, canvas.height) * 0.045))
+        let base = max(10, min(28, min(canvas.width, canvas.height) * 0.045))
+        if aspect.isCutout, shadow.isEnabled {
+            return max(base, min(canvas.width, canvas.height) * 0.08)
+        }
+        return base
+    }
+
+    private var phoneWidthFill: CGFloat {
+        if aspect.isCutout {
+            return shadow.isEnabled ? 0.78 : 0.90
+        }
+        return 0.72
+    }
+
+    private var phoneHeightFill: CGFloat {
+        if aspect.isCutout, shadow.isEnabled {
+            return 0.84
+        }
+        return 0.92
     }
 }
