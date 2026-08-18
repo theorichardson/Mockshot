@@ -167,6 +167,8 @@ enum ExportAspect: String, CaseIterable, Identifiable {
     case square = "1:1"
     case landscape = "3:2"
     case wide = "16:9"
+    /// Transparent PNG cropped to the phone (and its shadow).
+    case cutout = "PNG"
 
     var id: String { rawValue }
 
@@ -177,6 +179,7 @@ enum ExportAspect: String, CaseIterable, Identifiable {
         case .square: return 1
         case .landscape: return 3
         case .wide: return 16
+        case .cutout: return 1
         }
     }
 
@@ -187,6 +190,7 @@ enum ExportAspect: String, CaseIterable, Identifiable {
         case .square: return 1
         case .landscape: return 2
         case .wide: return 9
+        case .cutout: return PhoneFrameMetrics.aspectRatio
         }
     }
 
@@ -197,6 +201,24 @@ enum ExportAspect: String, CaseIterable, Identifiable {
         case .square: return "Square"
         case .landscape: return "Landscape"
         case .wide: return "Wide"
+        case .cutout: return "Cutout"
+        }
+    }
+
+    var isCutout: Bool { self == .cutout }
+
+    var usesBackground: Bool { !isCutout }
+
+    static var canvasCases: [ExportAspect] {
+        allCases.filter { !$0.isCutout }
+    }
+
+    var exportFilenameToken: String {
+        switch self {
+        case .cutout:
+            return "cutout"
+        default:
+            return rawValue.replacingOccurrences(of: ":", with: "x")
         }
     }
 

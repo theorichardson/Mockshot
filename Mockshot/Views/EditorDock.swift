@@ -48,12 +48,18 @@ struct EditorDock: View {
     private var aspectMenu: some View {
         Menu {
             Picker("Export Size", selection: aspectSelection) {
-                ForEach(ExportAspect.allCases) { ratio in
-                    Text("\(ratio.label)  \(ratio.rawValue)").tag(ratio)
+                Section {
+                    ForEach(ExportAspect.canvasCases) { ratio in
+                        Text("\(ratio.label)  \(ratio.rawValue)").tag(ratio)
+                    }
+                }
+                Section("No background") {
+                    Text("\(ExportAspect.cutout.label)  \(ExportAspect.cutout.rawValue)")
+                        .tag(ExportAspect.cutout)
                 }
             }
         } label: {
-            Image(systemName: "aspectratio")
+            Image(systemName: store.aspect.isCutout ? "iphone" : "aspectratio")
                 .imageScale(.large)
                 .font(.system(size: 17, weight: .medium))
                 .foregroundStyle(Color.primary)
@@ -84,6 +90,9 @@ struct EditorDock: View {
         }
         .menuStyle(.button)
         .dockGlassCircleButton()
+        .disabled(!store.aspect.usesBackground)
+        .opacity(store.aspect.usesBackground ? 1 : 0.4)
+        .accessibilityHint(store.aspect.usesBackground ? "" : "Unavailable for cutout export")
     }
 
     private var shadowMenu: some View {

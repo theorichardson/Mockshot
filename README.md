@@ -8,8 +8,13 @@ Simple iOS app for dropping app screenshots into an iPhone frame and exporting c
 - Share a screenshot from Photos (or elsewhere) into Mockshot via the iOS share sheet
 - iPhone frame with accurate screen fit + Dynamic Island
 - Background colors
-- Export sizes: Story (9:16), Post (4:5), Square (1:1), Landscape (3:2), Wide (16:9)
+- Export sizes: Story (9:16), Post (4:5), Square (1:1), Landscape (3:2), Wide (16:9), Cutout (transparent PNG)
 - High-quality PNG export via the system share sheet
+- Cutout export is a background-less PNG cropped tightly around the iPhone (and its shadow, if any)
+
+## Cutout export
+
+Pick **Export size → Cutout PNG** to export a transparent PNG cropped tightly around the iPhone. Shadows are included when one is selected; choose **None** for a silhouette-only file.
 
 ## Share from Photos
 
